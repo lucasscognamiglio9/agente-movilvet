@@ -130,7 +130,8 @@ export const VETERINARIA: Categoria = {
           accion: "create_request",
           entrada: (c) => ({
             tipo: "presupuesto",
-            detalle: "Arnés para gata de unos 3 kg, quiere saber si hay y el precio",
+            detalle:
+              "Arnés para gata de unos 3 kg, quiere saber si hay y el precio",
             nombre: c.nombre,
           }),
           guardar: "pedido",
