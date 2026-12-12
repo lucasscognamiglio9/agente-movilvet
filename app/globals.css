@@ -15,6 +15,7 @@
   --color-bg: var(--ui-background);
   --color-page: var(--pagina);
   --color-blue: var(--azul);
+  --color-marca: var(--marca);
   --color-subtle: var(--ui-muted);
   --color-ink: var(--ui-foreground);
   --color-ink-2: var(--ui-muted-foreground);
@@ -56,12 +57,14 @@
   --ui-muted-foreground: light-dark(oklch(0.48 0 0), oklch(0.72 0 0));
   --ui-border: light-dark(oklch(0.922 0 0), oklch(0.26 0 0));
   --ui-ring: light-dark(
-    oklch(0.62 0.19 256 / 0.25),
-    oklch(0.65 0.19 256 / 0.35)
+    oklch(0.55 0.15 145 / 0.25),
+    oklch(0.68 0.16 145 / 0.35)
   );
-  --ui-ring-border: light-dark(oklch(0.55 0.22 256), oklch(0.65 0.19 256));
+  --ui-ring-border: var(--marca);
   --pagina: light-dark(oklch(0.985 0 0), oklch(0 0 0));
-  --azul: light-dark(oklch(0.55 0.22 256), oklch(0.65 0.19 256));
+  /* El verde del logo de Movilvet: es el acento de todo el demo. */
+  --marca: light-dark(oklch(0.55 0.15 145), oklch(0.68 0.16 145));
+  --azul: var(--marca);
   /* En claro, lo bastante oscuros para texto sobre su propio tinte (4,5:1, WCAG AA). */
   --verde: light-dark(oklch(0.5 0.13 150), oklch(0.72 0.17 150));
   --ambar: light-dark(oklch(0.52 0.12 65), oklch(0.8 0.14 80));

@@ -1,17 +1,17 @@
-import { cn } from "@/lib/cn"
+import { PawPrint } from "@phosphor-icons/react/ssr"
 
-import { NEGOCIO } from "@/negocio/negocio"
+import { cn } from "@/lib/cn"
 
 export function Marca({ className }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
       className={cn(
-        "grid shrink-0 place-items-center bg-ink font-medium text-bg",
+        "grid shrink-0 place-items-center bg-marca text-white",
         className
       )}
     >
-      {NEGOCIO.nombre[0]}
+      <PawPrint weight="fill" className="size-[55%]" />
     </span>
   )
 }

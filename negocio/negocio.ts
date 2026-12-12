@@ -1,42 +1,32 @@
 import type { Ejemplo, Negocio, Producto, Servicio } from "./config"
-import { AUTOS } from "./catalogo/autos"
-import { BELLEZA } from "./catalogo/belleza"
-import { GASTRONOMIA } from "./catalogo/gastronomia"
-import { SALUD } from "./catalogo/salud"
+import { VETERINARIA } from "./catalogo/veterinaria"
 
 /**
- * El negocio de la demo. El agente no sabe de ningún rubro: lee este catálogo, que mezcla
- * servicios de varios para mostrar que el mismo agente agenda un corte, reserva una mesa o
- * toma el auto para un service. Para un negocio real, se cambia el catálogo.
+ * Movilvet, sede Costa Urbana Shopping.
  */
 export const NEGOCIO: Negocio = {
-  nombre: "Tu negocio",
-  direccion: "Av. Principal 1234",
-  telefono: "2900 1234",
+  nombre: "Movilvet",
+  direccion:
+    "Costa Urbana Shopping, planta baja, entrada por el estacionamiento (Av. Giannattasio, Ciudad de la Costa)",
+  telefono: "095 000 151",
   horario: {
-    1: [["09:00", "20:00"]],
-    2: [["09:00", "20:00"]],
-    3: [["09:00", "20:00"]],
-    4: [["09:00", "20:00"]],
-    5: [["09:00", "20:00"]],
-    6: [["09:00", "14:00"]],
+    0: [["10:00", "21:00"]],
+    1: [["10:00", "22:00"]],
+    2: [["10:00", "22:00"]],
+    3: [["10:00", "22:00"]],
+    4: [["10:00", "22:00"]],
+    5: [["10:00", "22:00"]],
+    6: [["10:00", "22:00"]],
   },
   paso: 30,
-  recursos: {
-    sillon: 3,
-    salon: 10,
-    terraza: 4,
-    elevador: 2,
-    alineadora: 1,
-    consultorio: 2,
-  },
-  categorias: [BELLEZA, GASTRONOMIA, AUTOS, SALUD],
+  recursos: { consultorio: 1 },
+  categorias: [VETERINARIA],
   conocimiento: [
     {
       tema: "Horarios",
-      claves: ["horario", "abren", "cierran", "sábado", "domingo", "feriado"],
+      claves: ["horario", "abren", "cierran", "abierto", "domingo", "feriado"],
       texto:
-        "Lunes a viernes de 9 a 20 y sábados de 9 a 14. La cocina abre de martes a domingo de 12 a 16, y de martes a sábado también de 20 a 24.",
+        "Lunes a sábado de 10 a 22 y domingos de 10 a 21.",
     },
     {
       tema: "Ubicación",
@@ -47,36 +37,22 @@ export const NEGOCIO: Negocio = {
         "direccion",
         "llegar",
         "estacionamiento",
+        "shopping",
       ],
       texto:
-        "Av. Principal 1234, planta baja y con rampa. Hay estacionamiento en la puerta.",
+        "En Costa Urbana Shopping, planta baja, del lado norte, con entrada por el estacionamiento. Compartimos frente con Ser Animal.",
     },
     {
       tema: "Pagos",
-      claves: [
-        "pago",
-        "pagar",
-        "tarjeta",
-        "efectivo",
-        "transferencia",
-        "cuotas",
-        "factura",
-        "rut",
-      ],
+      claves: ["pago", "pagar", "tarjeta", "visa", "efectivo", "débito"],
       texto:
-        "Débito, crédito hasta 6 cuotas sin recargo, transferencia y efectivo. Hacemos factura con RUT.",
-    },
-    {
-      tema: "Cancelar o cambiar",
-      claves: ["cancelar", "cambiar", "reprogramar", "no puedo", "llego tarde"],
-      texto:
-        "Podés cancelar o cambiar una reserva sin costo hasta 12 horas antes. Si llegás más de 15 minutos tarde, puede que haya que pasarla a otro horario.",
+        "Aceptamos Visa. Por otros medios de pago, consultá en la clínica.",
     },
   ],
   limites: [
-    "No diagnostiques nada por lo que cuenta el cliente (una molestia, un ruido, una falla): ofrecé el servicio de revisión que corresponda.",
-    "Nunca confirmes que algo es apto para una alergia: decí qué opciones hay y que lo avise al llegar.",
-    "Si alguien describe una urgencia de salud grave (le cuesta respirar, sangra mucho, tuvo un golpe fuerte), decile que vaya ya a una emergencia médica.",
+    "No diagnostiques ni indiques medicamentos o dosis por lo que cuenta el cliente: ofrecé una consulta.",
+    "Si la mascota no respira bien, sangra mucho, convulsiona, fue atropellada o comió algo tóxico, decile que es una urgencia y que vaya ya a la clínica o llame.",
+    "No confirmes stock ni precios de productos: tomá la consulta y decí que el equipo la responde.",
   ],
 }
 

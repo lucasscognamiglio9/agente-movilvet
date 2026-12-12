@@ -23,38 +23,28 @@ const vacio = (): EstadoNegocio => ({
 })
 const MANANA = sumarDias(fechaEn(AHORA, REGION.zona), 1)
 
-const corte = servicioPorId("corte")!
+const consulta = servicioPorId("consulta")!
 
 describe("agenda", () => {
   it("ofrece horarios dentro del horario de atención", () => {
-    const r = horariosLibres([], corte, MANANA, AHORA)
-    expect(r.ok && r.libres[0]).toBe("09:00")
-    expect(r.ok && r.libres.at(-1)).toBe("19:30")
+    const r = horariosLibres([], consulta, MANANA, AHORA)
+    expect(r.ok && r.libres[0]).toBe("10:00")
+    expect(r.ok && r.libres.at(-1)).toBe("21:30")
   })
 
   it("hoy no ofrece horarios que ya pasaron", () => {
-    const r = horariosLibres([], corte, fechaEn(AHORA, REGION.zona), AHORA)
+    const r = horariosLibres([], consulta, fechaEn(AHORA, REGION.zona), AHORA)
     expect(r.ok && r.libres.every((h) => h >= "16:00")).toBe(true)
   })
 
-  it("el domingo no se atiende lo que sigue el horario del negocio", () => {
-    expect(horariosLibres([], corte, "2026-11-29", AHORA)).toEqual({
-      ok: false,
-      motivo: "cerrado",
-    })
-  })
-
-  it("un servicio con horario propio ofrece almuerzo y cena, no la tarde", () => {
-    const mesa = servicioPorId("mesa-salon")!
-    const r = horariosLibres([], mesa, MANANA, AHORA)
-    expect(r.ok && r.libres).toContain("12:00")
-    expect(r.ok && r.libres).toContain("22:30")
-    expect(r.ok && r.libres).not.toContain("17:00")
+  it("el domingo cierra antes", () => {
+    const r = horariosLibres([], consulta, "2026-11-29", AHORA)
+    expect(r.ok && r.libres.at(-1)).toBe("20:30")
   })
 })
 
 describe("ejecutar", () => {
-  it("reserva y no deja pasar de los sillones que hay", () => {
+  it("reserva y no deja pasar de los consultorios que hay", () => {
     let e = vacio()
     const pedir = (id: string) =>
       ejecutar(
@@ -62,7 +52,7 @@ describe("ejecutar", () => {
         "c1",
         "book_appointment",
         {
-          servicio: "corte",
+          servicio: "consulta",
           fecha: MANANA,
           hora: "10:00",
           nombre: "Ana Pérez",
@@ -73,11 +63,9 @@ describe("ejecutar", () => {
     expect(uno.ok).toBe(true)
     expect(uno.salida).toMatchObject({ confirmada: true, codigo: "R-4821" })
     e = uno.estado
-    e = pedir("a2").estado
-    e = pedir("a3").estado
-    const cuatro = pedir("a4")
-    expect(cuatro.ok).toBe(false)
-    expect(cuatro.estado.acciones).toHaveLength(4)
+    const dos = pedir("a2")
+    expect(dos.ok).toBe(false)
+    expect(dos.estado.acciones).toHaveLength(2)
   })
 
   it("valida la entrada con el mismo esquema que ve el modelo", () => {
@@ -85,7 +73,7 @@ describe("ejecutar", () => {
       vacio(),
       "c1",
       "book_appointment",
-      { servicio: "corte" },
+      { servicio: "consulta" },
       "x"
     )
     expect(r.ok).toBe(false)
@@ -97,7 +85,7 @@ describe("ejecutar", () => {
       vacio(),
       "c1",
       "book_appointment",
-      { servicio: "barba", fecha: MANANA, hora: "11:00", nombre: "Ana" },
+      { servicio: "consulta", fecha: MANANA, hora: "11:00", nombre: "Ana" },
       "a"
     ).estado
     e = ejecutar(
@@ -116,22 +104,6 @@ describe("ejecutar", () => {
       "c"
     ).estado
     expect(e.reservas[0]!.estado).toBe("cancelada")
-  })
-
-  it("calcula el total del pedido desde el catálogo", () => {
-    const r = ejecutar(
-      vacio(),
-      "c1",
-      "create_request",
-      {
-        tipo: "pedido",
-        detalle: "2 aceites",
-        productos: [{ id: "aceite", cantidad: 2 }],
-        nombre: "Ana",
-      },
-      "a"
-    )
-    expect(r.estado.solicitudes[0]!.total).toBe(1180)
   })
 
   it("busca en la información del negocio y no inventa", () => {
@@ -174,10 +146,9 @@ describe("agente general", () => {
   })
 
   it.each([
-    ["me chillan los frenos", "frenos"],
-    ["mesa para 4", "mesa-salon"],
-    ["un corte de pelo", "corte"],
-    ["pomada", "pomada"],
+    ["quiero vacunar a mi perro", "vacunacion"],
+    ["control después de la cirugía", "control"],
+    ["revisión general", "consulta"],
   ])("el catálogo encuentra %s", (consulta, id) => {
     const r = ejecutar(vacio(), "c1", "search_catalog", { consulta }, "a")
     expect(
