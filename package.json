@@ -1,0 +1,52 @@
+{
+  "name": "agente-demo",
+  "version": "0.0.1",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@11.13.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "format": "prettier --write \"**/*.{ts,tsx}\""
+  },
+  "dependencies": {
+    "@ai-sdk/gateway": "4.0.157",
+    "@ai-sdk/google": "4.0.129",
+    "@ai-sdk/react": "4.0.189",
+    "@phosphor-icons/react": "2.1.10",
+    "@rive-app/react-webgl2": "4.41.0",
+    "@ui-sdk/core": "0.1.0-beta.20",
+    "@ui-sdk/react": "0.1.0-beta.20",
+    "ai": "7.0.184",
+    "cn": "0.5.2",
+    "geist": "1.5.1",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "three": "0.185.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.1",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "^0.187.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "jsdom": "31.0.1",
+    "prettier": "3.10.1",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vitest": "5.1.1"
+  }
+}
