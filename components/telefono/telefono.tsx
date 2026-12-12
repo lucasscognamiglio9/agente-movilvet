@@ -45,7 +45,7 @@ export function Telefono() {
       data-region="telefono"
       className="h-full w-full lg:aspect-[390/844] lg:max-h-[844px] lg:min-h-[560px] lg:w-auto lg:rounded-telefono lg:bg-black lg:p-[11px] lg:shadow-[0_0_0_1px_var(--ui-border),0_30px_80px_-20px_rgb(0_0_0/0.35)]"
     >
-      <div className="relative h-full w-full overflow-hidden bg-bg lg:rounded-pantalla">
+      <div className="relative h-full w-full overflow-hidden bg-bg bg-[linear-gradient(180deg,color-mix(in_oklch,var(--marca)_14%,transparent),transparent_50%)] lg:rounded-pantalla">
         <BarraDeEstado />
         <div
           hidden={modo !== "chat"}

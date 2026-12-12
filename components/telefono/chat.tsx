@@ -133,7 +133,7 @@ function Burbuja({ mensaje }: { mensaje: MensajeUI }) {
         <p
           className={cn(
             "max-w-[80%] rounded-burbuja px-3.5 py-2 text-cuerpo leading-snug whitespace-pre-wrap",
-            propio ? "rounded-br-md bg-ink text-bg" : "rounded-bl-md bg-subtle",
+            propio ? "rounded-br-md bg-marca text-white" : "rounded-bl-md bg-subtle",
             autor === "equipo" && "ring-1 ring-ink"
           )}
         >
