@@ -25,8 +25,7 @@ export const NEGOCIO: Negocio = {
     {
       tema: "Horarios",
       claves: ["horario", "abren", "cierran", "abierto", "domingo", "feriado"],
-      texto:
-        "Lunes a sábado de 10 a 22 y domingos de 10 a 21.",
+      texto: "Lunes a sábado de 10 a 22 y domingos de 10 a 21.",
     },
     {
       tema: "Ubicación",
