@@ -2,6 +2,8 @@
 
 An assistant for Movilvet, a vet clinic in Costa Urbana Shopping. It answers by chat and by voice call, also when the clinic is closed. It books consultations and vaccines, takes stock questions (a harness, a bag of food) for the team to answer, explains what to do in an emergency and passes the conversation to a person. On the right, the clinic follows everything live in a panel and can take over.
 
+Live demo: https://agente-movilvet.vercel.app
+
 It starts from [agent-demo](https://github.com/lucasscognamiglio9/agent-demo) with the same stack. Only the brand (`components/marca.tsx`, `app/globals.css`, `lib/sitio.ts`) and the business data (`negocio/negocio.ts`, `negocio/catalogo/veterinaria.ts`) change. The `variante-verde` and `variante-oscura` branches try a green look and a dark one.
 
 ## Run
